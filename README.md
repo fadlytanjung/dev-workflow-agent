@@ -232,7 +232,39 @@ Based on [Anthropic's Agent Skills article](https://www.anthropic.com/engineerin
 
 > **Core Principle:** "Building a skill for an agent is like putting together an onboarding guide for a new hire."
 
-### 3.2 Skill Anatomy: Progressive Disclosure
+### 3.2 The Problem: Context Stuffing vs. Progressive Disclosure
+
+**Traditional Approach (God Agent):**
+```
+System Prompt (3,200 tokens):
+- How to analyze issues
+- How to review code
+- How to write tests
+- How to update docs
+- How to handle errors
+- How to format output
+- Security guidelines
+- Best practices
+- Edge cases
+- ...
+```
+
+**Agent Skills Approach (Progressive Disclosure):**
+```
+GitHub Agent receives:
+- Base prompt (200 tokens)
+- SKILL.md: "issue_analysis" (400 tokens)
+- Tools: create_branch, get_file_content, create_pr
+
+Test Agent receives:
+- Base prompt (200 tokens)  
+- SKILL.md: "pytest_generation" (350 tokens)
+- Tools: run_pytest, calculate_coverage
+```
+
+**The Result:** Context is **smaller, focused, and relevant** - reducing hallucination and improving reliability.
+
+### 3.3 Skill Anatomy: Progressive Disclosure
 
 Skills use **progressive disclosure** - loading information only as needed:
 
