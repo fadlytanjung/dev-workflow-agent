@@ -8,7 +8,9 @@
 [![Anthropic](https://img.shields.io/badge/Anthropic-Claude%203.5-purple.svg)](https://www.anthropic.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A **production-grade multi-agent system** that automates GitHub workflows using [Anthropic's Agent Skills pattern](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills). Built with LangGraph for orchestration and designed for real-world development automation.
+A **multi-agent system architecture** for automating GitHub workflows using [Anthropic's Agent Skills pattern](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills). Built with LangGraph for orchestration and designed for real-world development automation.
+
+> **📌 Project Status:** This repository contains comprehensive architectural documentation and implementation patterns for building a production-grade multi-agent system. The codebase is currently in active development. This README serves as both documentation and a blueprint for implementation.
 
 ---
 
@@ -53,16 +55,16 @@ DevFlow AI is an intelligent development assistant that automates critical GitHu
 - ❌ Infrastructure provisioning
 - ❌ Database migrations
 
-### 1.3 Why This Portfolio Stands Out
+### 1.3 Key Architectural Features
 
-| Feature | Why It's Impressive |
-|---------|---------------------|
-| **Skill-Based Agents** | Uses Anthropic's Oct 2024 pattern - cutting edge |
-| **Real GitHub Integration** | Actually creates PRs, not simulated |
-| **Multi-Language Support** | Test generation works across Python/JS/Java/Go |
-| **Production-Ready** | PostgreSQL persistence, proper error handling |
-| **Tool-Heavy** | 25+ tools across 5 agents |
-| **Observable** | Full LangSmith tracing |
+| Feature | Description |
+|---------|-------------|
+| **Skill-Based Agents** | Implements Anthropic's Agent Skills pattern (Oct 2024) with progressive disclosure |
+| **Real GitHub Integration** | Designed to create PRs, manage issues, and interact with repositories |
+| **Multi-Language Support** | Architecture supports test generation across Python/JS/Java/Go |
+| **Production-Ready Design** | Includes patterns for PostgreSQL persistence, proper error handling, and observability |
+| **Tool-Heavy Architecture** | Designed with 25+ tools across 5 specialized agents |
+| **Observable** | Integration points for LangSmith tracing and monitoring |
 
 
 
@@ -687,55 +689,108 @@ API_PORT=8000
 
 ### 5.1 Prerequisites
 
-- Python 3.11+
-- Poetry 1.8+
-- PostgreSQL 14+ (or SQLite for development)
-- GitHub Personal Access Token
+Before implementing this architecture, ensure you have:
+
+- **Python 3.11+** - Required for modern type hints and performance
+- **Poetry 1.8+** - Dependency management
+- **PostgreSQL 14+** - For production state persistence (SQLite for development)
+- **GitHub Personal Access Token** - For GitHub API access
+- **Anthropic API Key** - For Claude API access
+- **Basic Understanding of:**
+  - LangGraph and state machines
+  - Pydantic for data validation
+  - Async Python programming
 
 ### 5.2 Quick Start
 
+> **Note:** This is the intended setup flow. Implementation of individual components is in progress.
+
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/devflow-ai.git
-cd devflow-ai
+git clone https://github.com/fadlytanjung/dev-workflow-agent.git
+cd dev-workflow-agent
 
 # Install Poetry (if not installed)
 curl -sSL https://install.python-poetry.org | python3 -
 
-# Install dependencies
+# Install dependencies (when available)
 make install
 
 # Copy environment template
 cp .env.example .env
 
 # Edit .env with your API keys
-# Required: ANTHROPIC_API_KEY, GITHUB_TOKEN
-
-# Setup database
-make db-setup
+# ANTHROPIC_API_KEY=your_key_here
+# GITHUB_TOKEN=your_token_here
+# DATABASE_URL=postgresql://user:pass@localhost/devflow
 
 # Run tests
 make test
 
-# Start API server
+# Start development server
 make run
 ```
 
-### 5.3 Development Setup
+### 5.3 Development Workflow
 
 ```bash
-# Install with dev dependencies
-make dev
+# Format code
+make format
 
 # Run linter
 make lint
 
-# Format code
-make format
+# Run tests with coverage
+make test
+
+# Clean cache files
+make clean
 
 # Run with LangGraph Studio (for debugging)
 make studio
 ```
+
+### 5.4 Implementation Checklist
+
+When implementing this architecture, follow this order:
+
+- [ ] **Core Infrastructure**
+  - [ ] Set up project structure
+  - [ ] Configure Poetry dependencies
+  - [ ] Set up database models
+  - [ ] Create base configuration
+
+- [ ] **Skills System**
+  - [ ] Implement SKILL.md parser
+  - [ ] Create skill loader
+  - [ ] Build progressive disclosure logic
+
+- [ ] **Base Agent**
+  - [ ] Implement BaseAgent class
+  - [ ] Add tool registration system
+  - [ ] Create agent factory
+
+- [ ] **Individual Agents**
+  - [ ] GitHub Agent (tools + graph)
+  - [ ] Code Review Agent (tools + graph)
+  - [ ] Test Agent (tools + graph)
+  - [ ] Docs Agent (tools + graph)
+  - [ ] Comms Agent (tools + graph)
+
+- [ ] **Orchestrator**
+  - [ ] Build orchestrator graph
+  - [ ] Implement routing logic
+  - [ ] Add state management
+
+- [ ] **API & CLI**
+  - [ ] FastAPI endpoints
+  - [ ] CLI interface
+  - [ ] Authentication
+
+- [ ] **Testing & Observability**
+  - [ ] Unit tests
+  - [ ] Integration tests
+  - [ ] LangSmith integration
 
 ---
 
@@ -1334,16 +1389,49 @@ graph TD
 
 ---
 
+## 10. Contributing
+
+We welcome contributions! This project is designed to be a learning resource and a production-ready implementation of Anthropic's Agent Skills pattern.
+
+### How to Contribute
+
+1. **Fork the repository**
+2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
+3. **Implement your changes** following the architecture patterns
+4. **Add tests** for your implementation
+5. **Commit your changes** (`git commit -m 'feat: add amazing feature'`)
+6. **Push to the branch** (`git push origin feature/amazing-feature`)
+7. **Open a Pull Request**
+
+### Development Guidelines
+
+- Follow the existing code structure and patterns
+- Use Pydantic for all data models
+- Add type hints to all functions
+- Write tests for new functionality
+- Update documentation for new features
+- Follow Conventional Commits for commit messages
+
+### Areas for Contribution
+
+- **Agent Implementations**: Complete the individual agent tools and graphs
+- **Skills**: Create additional SKILL.md files for new capabilities
+- **Testing**: Add unit and integration tests
+- **Documentation**: Improve examples and guides
+- **Integrations**: Add support for new platforms (GitLab, Bitbucket, etc.)
+
+---
+
 ## Summary
 
-This documentation provides a comprehensive guide for building **DevFlow AI** using:
+This repository provides a comprehensive architectural blueprint for building **DevFlow AI** using:
 
-- ✅ **Anthropic's Agent Skills pattern** (SKILL.md with progressive disclosure)
-- ✅ **Multi-agent architecture** with LangGraph subgraphs
-- ✅ **Separated agent structure** (each agent has own graph/nodes/tools)
-- ✅ **Poetry for dependency management**
-- ✅ **Makefile for development commands**
-- ✅ **Production-ready patterns** (PostgreSQL, error handling, testing)
+- 📐 **Anthropic's Agent Skills pattern** (SKILL.md with progressive disclosure)
+- 🔄 **Multi-agent architecture** with LangGraph subgraphs
+- 🏗️ **Separated agent structure** (each agent has own graph/nodes/tools)
+- 📦 **Poetry for dependency management**
+- 🛠️ **Makefile for development commands**
+- 🚀 **Production-ready patterns** (PostgreSQL, error handling, testing)
 
 ### Key Implementation Files
 
@@ -1361,6 +1449,12 @@ This documentation provides a comprehensive guide for building **DevFlow AI** us
 - [Anthropic Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
 - [Claude API Documentation](https://docs.anthropic.com/)
+
+### Community & Support
+
+- 💬 **Discussions**: Use GitHub Discussions for questions and ideas
+- 🐛 **Issues**: Report bugs or request features via GitHub Issues
+- 📧 **Contact**: Open to collaboration and feedback
 
 ---
 
